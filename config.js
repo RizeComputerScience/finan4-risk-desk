@@ -12,7 +12,10 @@
    2026-11-18 (Audrey's peer review, design/AUDREY-REVIEW-BRIEF-2026-11-18.md): one check on diversification added after Check 1 (eleven
    steps), and the industry names (diversification, systematic and unsystematic risk, beta, CAPM, risk-free rate, market risk premium)
    used in titles, labels and feedback. version 3 -> 4 because the step list changed; seedVersion and storageKey unchanged, so every
-   student's numbers and saved progress carry over. The v3 config is in v3-archive/. */
+   student's numbers and saved progress carry over. The v3 config is in v3-archive/.
+   2026-12-07 (SME review, design/ALEX-REVIEW-BRIEF-2026-12-07.md, W10-1): every student-facing "market premium" now reads "market
+   risk premium", matching the reading. Text only: steps, seeds and judging are unchanged, so version and seedVersion stay as they were
+   and receipts already issued still verify. The previous config is config.v-2026-12-07.js. */
 (function (root) {
   'use strict';
   const RF = 0.049, ERP = 0.042, BD = 1.61, BC = 0.22;            // real inputs, see header
@@ -55,11 +58,11 @@
         'A higher required return pays for more risk. It does not make DraftKings better, only riskier, and some investors would rather have the steady stock.',
         'A lower required return means investors need less reward to hold Con Edison, because its price is steady. It says nothing about losses.'] },
     { title: 'Exam-style question',
-      q: 'The 10-year Treasury yields 4.0%, the market premium is 5.0%, and a stock’s beta is 1.4. What is the stock’s required return?',
+      q: 'The 10-year Treasury yields 4.0%, the market risk premium is 5.0%, and a stock’s beta is 1.4. What is the stock’s required return?',
       options: ['11.0%', '9.0%', '7.0%', '12.6%'],
       answer: 0,
       why: ['Right. Required return = 4.0% + 1.4 × 5.0% = 4.0% + 7.0% = 11.0%. Questions on the exams look like this one.',
-        '9.0% adds the Treasury yield and the market premium but leaves out the beta. Multiply the premium by 1.4 first.',
+        '9.0% adds the Treasury yield and the market risk premium but leaves out the beta. Multiply the premium by 1.4 first.',
         '7.0% is beta × premium alone. Add the 4.0% Treasury yield to it.',
         '12.6% multiplies the Treasury yield by the beta as well. Only the premium gets multiplied: 4.0% + 1.4 × 5.0%.'] },
   ];
@@ -189,7 +192,7 @@
         <tr><td class="lbl">Market risk premium</td><td>${pc(ERP)}</td><td>${pc(ERP)}</td></tr>
         <tr><td class="lbl">β × market risk premium</td><td>${cell(L, 1, 'DraftKings beta times premium')}</td><td>${cell(L, 3, 'Con Edison beta times premium')}</td></tr>
         <tr class="total hl"><td class="lbl"><b>Required return</b> (Treasury yield + β × market risk premium)</td><td>${cell(L, 2, 'DraftKings required return')}</td><td>${cell(L, 4, 'Con Edison required return')}</td></tr></tbody></table></div>`,
-      sources: '<p>Treasury yield: US Treasury, daily par yield curve, 10-year rate on November 4, 2026. Market premium: Aswath Damodaran (NYU), implied premium at the start of 2026 (4.23%). Betas: Yahoo Finance, “Beta (5Y Monthly),” November 4, 2026.</p>',
+      sources: '<p>Treasury yield: US Treasury, daily par yield curve, 10-year rate on November 4, 2026. Market risk premium: Aswath Damodaran (NYU), implied premium at the start of 2026 (4.23%). Betas: Yahoo Finance, “Beta (5Y Monthly),” November 4, 2026.</p>',
       helpLabels: ['Show me DraftKings', 'Show me both columns'] };
     if (t.id === 't4') return { title: 'Why the risky stock sells cheaper', place: 'The client asks why anyone would buy the riskier stock at all.',
       body: `<p>Ingrid answers with a simple case. One share of each company is expected to be worth <b>${m(t.X)}</b> a year from now, counting any dividend. Investors pay today only what that ${m(t.X)} is worth at the return they require. It is the same discounting as Unit 4:</p>
@@ -247,7 +250,7 @@
     }
     if (t.id === 't3') {
       const rr = [];
-      const bp = (y, b, ex) => judgePct(rows[y], ex, [[RF + ex, 'rf', 'That adds the Treasury yield already. This row is β × market risk premium only.'], [ERP, 'erp', `That is the premium alone. Multiply it by β, ${b.toFixed(2)}.`], [b * (RF + ERP), 'both', 'Multiply only the market premium by β.']], h, `${b.toFixed(2)} × ${pc(ERP)}.`);
+      const bp = (y, b, ex) => judgePct(rows[y], ex, [[RF + ex, 'rf', 'That adds the Treasury yield already. This row is β × market risk premium only.'], [ERP, 'erp', `That is the premium alone. Multiply it by β, ${b.toFixed(2)}.`], [b * (RF + ERP), 'both', 'Multiply only the market risk premium by β.']], h, `${b.toFixed(2)} × ${pc(ERP)}.`);
       const rq = (y, b, ex) => judgePct(rows[y], ex, [[RF + ERP, 'nobeta', `That adds the whole premium. Multiply the premium by β, ${b.toFixed(2)}, first.`], [b * ERP, 'norf', `Add the Treasury yield, ${pc(RF)}, to β × premium.`], [b * (RF + ERP), 'both', `Only the premium gets multiplied by β: ${pc(RF)} + ${b.toFixed(2)} × ${pc(ERP)}.`], [RF * b + ERP, 'swap', `Multiply the premium by β, not the Treasury yield: ${pc(RF)} + ${b.toFixed(2)} × ${pc(ERP)}.`]], h, `${pc(RF)} + ${b.toFixed(2)} × ${pc(ERP)}.`);
       rr[1] = bp(1, BD, t.dkP); rr[2] = rq(2, BD, t.dk); rr[3] = bp(3, BC, t.ceP); rr[4] = rq(4, BC, t.ce);
       const names = ['', 'DraftKings, β × market risk premium', 'DraftKings, required return', 'Con Edison, β × market risk premium', 'Con Edison, required return'];
@@ -334,16 +337,16 @@
       if (stage === 3) return tbl('If the market falls 10%', ['β', 'The stock tends to move', 'A stock like this'],
         [{ c: ['0.5', '0.5 × −10% = −5%', 'A steady business, like a utility'] }, { c: ['1.0', '1.0 × −10% = −10%', 'The market itself'] }, { c: ['1.3', '1.3 × −10% = −13%', 'A business whose sales swing with the economy'], cls: 'reveal' }], [0, 2]);
       return tbl('The required return for a stock with β = 1.3.', ['Line', 'A stock with β = 1.3'],
-        [{ c: ['Treasury yield, 10 years', '4.9%'] }, { c: ['β', '1.3'] }, { c: ['Market premium', '4.2%'] }, { c: ['β × market premium', '1.3 × 4.2% = 5.46%'] }, { c: ['<b>Required return</b> (Treasury yield + β × market premium)', '4.9% + 5.46% = <b>10.36%</b>'], cls: 'total hl' }]);
+        [{ c: ['Treasury yield, 10 years', '4.9%'] }, { c: ['β', '1.3'] }, { c: ['Market risk premium', '4.2%'] }, { c: ['β × market risk premium', '1.3 × 4.2% = 5.46%'] }, { c: ['<b>Required return</b> (Treasury yield + β × market risk premium)', '4.9% + 5.46% = <b>10.36%</b>'], cls: 'total hl' }]);
     },
     stages: [
       { t: 'The coin flip', p: 'Most people turn down a fair bet. To risk losing $10, the typical person needs a chance to win about $20. Losing hurts about twice as much as winning feels good.' },
       { t: 'The roofing job', p: 'Work shows the same pattern. Roofing is one of the most dangerous jobs in the country, and it pays more than stocking shelves. Part of the gap pays for skill. Part pays people to accept the danger.' },
       { t: 'Stocks work the same way', p: 'Investors are people too. If a jumpy stock and a steady stock were expected to be worth the same $110 next year, everyone would rather own the steady one. So the risky one has to sell for less today. Its buyers pay $98.21 instead of $103.77, and if the year goes as expected they earn 12% instead of 6%. <b>A jumpy stock sells cheaper and earns more.</b>' },
       { t: 'Measure the jumpiness', p: 'A stock’s <b>beta</b>, written <b>β</b>, measures how volatile it is next to the market. A stock with β = 1.3 tends to move 1.3 times as far as the market, in the same direction. With β below 1 it moves less.' },
-      { t: 'Turn β into a return', p: 'Finance teams use one formula: <b>required return = Treasury yield + β × market premium</b>. The <b>Treasury yield</b> is what the US government pays to borrow for 10 years, the safest return around. The <b>market premium</b> is the extra return investors expect for owning the whole stock market, about 4.2% at the start of 2026. For β = 1.3: 4.9% + 1.3 × 4.2% = 10.36%, or about 10.4%.' },
+      { t: 'Turn β into a return', p: 'Finance teams use one formula: <b>required return = Treasury yield + β × market risk premium</b>. The <b>Treasury yield</b> is what the US government pays to borrow for 10 years, the safest return around. The <b>market risk premium</b> is the extra return investors expect for owning the whole stock market, about 4.2% at the start of 2026. For β = 1.3: 4.9% + 1.3 × 4.2% = 10.36%, or about 10.4%.' },
     ],
-    sources: '<ul><li>Coin flip: Brown, Imai, Vieider and Camerer, “Meta-Analysis of Empirical Estimates of Loss Aversion,” <i>Journal of Economic Literature</i>, 2024 (607 estimates from 150 studies).</li><li>Sure thing: Kahneman and Tversky, “Prospect Theory,” <i>Econometrica</i>, 1979.</li><li>Pay: Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025. Deaths on the job: Bureau of Labor Statistics, Census of Fatal Occupational Injuries, 2024.</li><li>Treasury yield: US Treasury, 10-year par yield, November 4, 2026. Market premium: Aswath Damodaran (NYU), implied premium at the start of 2026.</li></ul>',
+    sources: '<ul><li>Coin flip: Brown, Imai, Vieider and Camerer, “Meta-Analysis of Empirical Estimates of Loss Aversion,” <i>Journal of Economic Literature</i>, 2024 (607 estimates from 150 studies).</li><li>Sure thing: Kahneman and Tversky, “Prospect Theory,” <i>Econometrica</i>, 1979.</li><li>Pay: Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025. Deaths on the job: Bureau of Labor Statistics, Census of Fatal Occupational Injuries, 2024.</li><li>Treasury yield: US Treasury, 10-year par yield, November 4, 2026. Market risk premium: Aswath Damodaran (NYU), implied premium at the start of 2026.</li></ul>',
   };
 
   root.DESK = {
